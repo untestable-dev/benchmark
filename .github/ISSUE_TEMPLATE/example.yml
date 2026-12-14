@@ -1,0 +1,52 @@
+name: Propose an example
+description: Propose a hard-to-test UI or feature for the collection
+title: 'Example: '
+labels: ['example', 'needs-review']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing an example. Nothing is published automatically:
+        a human maintainer reviews every proposal before it appears on untestable.dev.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - UI (a widget or interaction that is hard to drive or assert on)
+        - Feature (behaviour that is hard to test, e.g. email, payments, time)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is it?
+      description: Describe the UI or feature. Link a public page or demo if one exists.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it hard to test?
+      description: What breaks, flakes, or cannot be reached with ordinary test automation?
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Benchmark task
+      description: What should a test framework do, and what should it assert, to count as a pass?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: Frameworks, versions, and how far each got. Optional.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: This contains no confidential or proprietary information, and I am fine with it being published under the MIT license.
+          required: true
